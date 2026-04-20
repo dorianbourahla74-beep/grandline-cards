@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Grand Line Cards — One Piece TCG Alt Art</title>
+<meta name="description" content="Les cartes One Piece TCG Alternative Art les plus rares. Singles authentiques, livraison sécurisée, prix marché.">
+<meta property="og:title" content="Grand Line Cards — One Piece TCG Alt Art">
+<meta property="og:description" content="Les cartes One Piece TCG Alternative Art les plus rares.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --gold:        #C8A84B;
+  --gold-bright: #EDD06B;
+  --gold-dim:    rgba(200,168,75,.12);
+  --red:         #B8232A;
+  --red-glow:    rgba(184,35,42,.18);
+  --navy:        #07111F;
+  --navy-2:      #0C1828;
+  --navy-3:      #111F32;
+  --navy-4:      #172438;
+  --text:        #E6E0D0;
+  --muted:       #6E7A8F;
+  --border:      rgba(200,168,75,.16);
+  --border-hi:   rgba(200,168,75,.45);
+  --radius:      12px;
+  --radius-sm:   8px;
+  --ease:        cubic-bezier(.4,0,.2,1);
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--navy-2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:64px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 2rem;
+  background:rgba(7,17,31,0);
+  border-bottom:1px solid transparent;
+  transition:background .35s var(--ease),height .35s var(--ease),border-color .35s var(--ease);
+}
+#nav.scrolled{
+  height:54px;
+  background:rgba(7,17,31,.95);
+  backdrop-filter:blur(20px);
+  border-color:var(--border);
+}
+.nav-logo{
+  font-family:'Cinzel',serif;font-weight:900;font-size:1.05rem;
+  letter-spacing:.1em;color:var(--gold);
+  display:flex;align-items:center;gap:9px;
+}
+.nav-logo-icon{
+  width:30px;height:30px;border:1.5px solid var(--gold);
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:.85rem;
+  transition:background .2s;
+}
+.nav-logo:hover .nav-logo-icon{background:var(--gold-dim)}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{
+  font-size:.78rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-cart{
+  position:relative;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:7px 16px;font-size:.8rem;font-weight:500;color:var(--text);
+  display:flex;align-items:center;gap:7px;
+  transition:border-color .2s,background .2s;
+}
+.nav-cart:hover{border-color:var(--gold);background:var(--gold-dim)}
+.cart-badge{
+  position:absolute;top:-7px;right:-7px;
+  background:var(--red);color:#fff;
+  font-size:.6rem;font-weight:700;
+  width:17px;height:17px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+
+/* mobile nav drawer */
+#nav-drawer{
+  position:fixed;top:54px;left:0;right:0;z-index:190;
+  background:var(--navy-2);border-bottom:1px solid var(--border);
+  padding:1.5rem 2rem;
+  display:none;flex-direction:column;gap:1.25rem;
+  transform:translateY(-10px);opacity:0;
+  transition:transform .25s var(--ease),opacity .25s var(--ease);
+}
+#nav-drawer.open{display:flex;transform:none;opacity:1}
+#nav-drawer a{font-size:.9rem;font-weight:500;color:var(--text);padding:.5rem 0;border-bottom:1px solid var(--border)}
+
+/* ════════════════════════════════════════
+   HERO / BANGER
+════════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding-top:64px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 65% at 68% 52%, var(--red-glow) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at -5% 95%, rgba(200,168,75,.05) 0%, transparent 50%),
+    linear-gradient(175deg, var(--navy) 0%, #040A14 100%);
+}
+/* animated grid */
+.hero-grid{
+  position:absolute;inset:0;opacity:.028;
+  background-image:
+    linear-gradient(var(--gold) 1px,transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+/* floating particles */
+#particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pt{
+  position:absolute;border-radius:50%;background:var(--gold);opacity:0;
+  animation:float-up linear infinite;
+}
+@keyframes float-up{
+  0%{transform:translateY(110vh) rotate(0);opacity:0}
+  8%{opacity:.35}
+  92%{opacity:.08}
+  100%{transform:translateY(-80px) rotate(720deg);opacity:0}
+}
+
+/* decorative rings */
+.ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(200,168,75,.09);
+  animation:ring-rot linear infinite;pointer-events:none;
+}
+@keyframes ring-rot{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1260px;margin:0 auto;width:100%;
+  padding:2rem 2rem 4rem;
+  display:grid;grid-template-columns:1fr 460px;
+  gap:4.5rem;align-items:center;
+}
+/* ── left copy ── */
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;
+}
+.hero-eyebrow-line{height:1px;width:36px;background:var(--gold)}
+.hero-eyebrow-label{
+  font-size:.68rem;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);
+}
+.banger-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--red);color:#fff;
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:5px 13px;border-radius:4px;
+  margin-bottom:.9rem;
+  animation:pill-pulse 3s ease-in-out infinite;
+}
+@keyframes pill-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(184,35,42,.6)}
+  50%{box-shadow:0 0 16px 4px rgba(184,35,42,.15)}
+}
+.banger-pill::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:#fff;
+  animation:dot-pulse 1.5s ease-in-out infinite;
+}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.hero-title{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(2.6rem,5vw,4.6rem);
+  line-height:.98;letter-spacing:-.02em;margin-bottom:.4rem;
+}
+.hero-title .accent{color:var(--gold);display:block}
+.hero-sub{
+  font-size:.78rem;font-weight:400;color:var(--muted);
+  letter-spacing:.08em;margin-bottom:1.5rem;
+}
+.hero-desc{
+  font-size:.97rem;color:var(--muted);line-height:1.8;
+  max-width:460px;margin-bottom:2rem;font-weight:300;
+}
+.hero-desc strong{color:var(--text);font-weight:500}
+
+.hero-price-row{
+  display:flex;align-items:baseline;gap:.9rem;margin-bottom:1.75rem;
+}
+.hero-price{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:3.2rem;line-height:1;color:var(--gold);
+}
+.hero-price-meta{font-size:.72rem;color:var(--muted);line-height:1.7;text-transform:uppercase;letter-spacing:.08em}
+
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--radius-sm);font-size:.85rem;font-weight:500;
+  padding:13px 28px;transition:background .2s,transform .15s,border-color .2s;
+}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700;letter-spacing:.04em}
+.btn-gold:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.btn-ghost{
+  background:none;border:1px solid rgba(230,224,208,.18);color:var(--text);
+}
+.btn-ghost:hover{border-color:rgba(230,224,208,.45)}
+
+.hero-stats{
+  display:flex;gap:2rem;margin-top:2.25rem;padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+.hstat-n{
+  font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;
+  color:var(--gold);display:block;line-height:1;margin-bottom:3px;
+}
+.hstat-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ── card float ── */
+.hero-card-scene{
+  position:relative;display:flex;align-items:center;
+  justify-content:center;height:560px;
+}
+.hero-glow{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle, var(--red-glow) 0%, transparent 68%);
+  animation:glow 4.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.25);opacity:1}}
+
+.hero-card{
+  position:relative;z-index:4;width:252px;
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(200,168,75,.4);
+  box-shadow:0 0 0 1px rgba(200,168,75,.07),0 28px 72px rgba(0,0,0,.75),0 0 48px rgba(184,35,42,.12);
+  animation:card-float 6.5s ease-in-out infinite;
+}
+@keyframes card-float{
+  0%,100%{transform:translateY(0) rotate(-1.2deg)}
+  50%{transform:translateY(-18px) rotate(1.2deg)}
+}
+.hero-card img{width:100%;display:block}
+.hero-card-shine{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.04) 50%,transparent 65%);
+  pointer-events:none;
+}
+.hero-card-tag{
+  position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);
+  background:var(--navy-3);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:8px 18px;
+  font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;
+  color:var(--gold);white-space:nowrap;letter-spacing:.12em;
+}
+
+/* ════════════════════════════════════════
+   MARQUEE — SETS TICKER
+════════════════════════════════════════ */
+.marquee-wrap{
+  overflow:hidden;border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--navy-2);padding:12px 0;
+}
+.marquee-track{
+  display:flex;gap:3rem;width:max-content;
+  animation:marquee 28s linear infinite;
+}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  display:flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;
+}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+
+/* ════════════════════════════════════════
+   SECTION WRAPPER
+════════════════════════════════════════ */
+.section{max-width:1200px;margin:0 auto;padding:5rem 2rem}
+.section-label{
+  font-size:.68rem;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;
+}
+.section-title{
+  font-family:'Cinzel',serif;font-weight:700;
+  font-size:1.65rem;letter-spacing:-.01em;
+}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2rem;gap:1rem;
+}
+.link-arrow{
+  display:flex;align-items:center;gap:5px;
+  font-size:.8rem;font-weight:500;color:var(--gold);white-space:nowrap;
+  transition:gap .2s;
+}
+.link-arrow:hover{gap:9px}
+
+/* ════════════════════════════════════════
+   SEARCH + FILTERS
+════════════════════════════════════════ */
+.catalogue-controls{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.75rem;flex-wrap:wrap;
+}
+.search-wrap{
+  position:relative;flex:1;min-width:200px;max-width:320px;
+}
+.search-wrap svg{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;stroke:var(--muted);fill:none;pointer-events:none;
+}
+#search{
+  width:100%;background:var(--navy-3);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);padding:9px 12px 9px 36px;
+  font-family:'DM Sans',sans-serif;font-size:.85rem;
+  outline:none;transition:border-color .2s;
+}
+#search:focus{border-color:var(--gold)}
+#search::placeholder{color:var(--muted)}
+
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.f-btn{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  padding:7px 16px;border-radius:100px;font-size:.75rem;font-weight:500;
+  transition:all .2s;
+}
+.f-btn:hover,.f-btn.on{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+
+/* result count */
+#result-count{
+  font-size:.78rem;color:var(--muted);
+  margin-bottom:1.25rem;min-height:1.2em;
+}
+
+/* ════════════════════════════════════════
+   PRODUCT GRID
+════════════════════════════════════════ */
+#grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(185px,1fr));
+  gap:1.25rem;
+}
+.card{
+  background:var(--navy-3);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;
+  cursor:pointer;
+  opacity:0;transform:translateY(20px);
+  animation:card-in .4s var(--ease) forwards;
+}
+@keyframes card-in{to{opacity:1;transform:none}}
+.card:hover{
+  transform:translateY(-7px);
+  border-color:var(--border-hi);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);
+}
+.card-thumb{position:relative;overflow:hidden;background:#080f1a}
+.card-thumb img{
+  width:100%;aspect-ratio:.716;object-fit:cover;
+  transition:transform .4s var(--ease);
+}
+.card:hover .card-thumb img{transform:scale(1.04)}
+.card-thumb .skeleton{
+  width:100%;aspect-ratio:.716;
+  background:linear-gradient(90deg,var(--navy-3) 25%,var(--navy-4) 50%,var(--navy-3) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.badge-alt{
+  position:absolute;top:8px;left:8px;
+  background:rgba(200,168,75,.9);color:var(--navy);
+  font-size:.57rem;font-weight:700;letter-spacing:.07em;
+  padding:3px 8px;border-radius:3px;
+}
+.badge-rarity{
+  position:absolute;top:8px;right:8px;
+  font-size:.58rem;font-weight:700;letter-spacing:.07em;
+  padding:3px 8px;border-radius:3px;
+}
+.r-L{background:rgba(200,168,75,.88);color:var(--navy)}
+.r-SR{background:rgba(184,35,42,.88);color:#fff}
+.r-R{background:rgba(40,80,180,.85);color:#fff}
+.r-SEC{background:linear-gradient(90deg,#8B0000,#C0272D);color:#fff}
+.badge-sold{
+  position:absolute;inset:0;background:rgba(7,17,31,.75);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;
+  color:var(--muted);letter-spacing:.12em;
+}
+.card-body{padding:11px 13px 13px}
+.card-set{font-size:.65rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.card-name{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.83rem;
+  color:var(--text);line-height:1.3;margin-bottom:2px;
+}
+.card-condition{font-size:.68rem;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.card-price{
+  font-family:'Cinzel',serif;font-weight:700;
+  font-size:1rem;color:var(--gold);
+}
+.btn-add{
+  width:31px;height:31px;border-radius:6px;
+  background:var(--red);color:#fff;
+  font-size:1.1rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s;
+}
+.btn-add:hover{background:#8a1a1f;transform:scale(1.1)}
+.btn-add:disabled{background:var(--navy-4);color:var(--muted);cursor:default;transform:none}
+
+/* empty state */
+#grid-empty{
+  grid-column:1/-1;text-align:center;
+  padding:4rem 0;color:var(--muted);display:none;
+}
+#grid-empty svg{margin:0 auto 1rem;opacity:.4;stroke:var(--muted);fill:none}
+
+/* ════════════════════════════════════════
+   FEATURES BAND
+════════════════════════════════════════ */
+.band{background:var(--navy-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0}
+.band-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.feature{
+  background:var(--navy-3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem;
+  transition:border-color .2s,transform .2s;
+}
+.feature:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+.feature-icon{
+  width:42px;height:42px;background:var(--gold-dim);
+  border:1px solid var(--border);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;margin-bottom:1.1rem;
+}
+.feature-title{
+  font-family:'Cinzel',serif;font-weight:700;
+  font-size:.9rem;margin-bottom:.6rem;
+}
+.feature-text{font-size:.82rem;color:var(--muted);line-height:1.7}
+
+/* ════════════════════════════════════════
+   CART DRAWER
+════════════════════════════════════════ */
+#overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);
+  z-index:300;opacity:0;pointer-events:none;
+  transition:opacity .3s var(--ease);
+}
+#overlay.on{opacity:1;pointer-events:all}
+#drawer{
+  position:fixed;top:0;right:0;bottom:0;width:390px;max-width:95vw;
+  background:var(--navy-2);border-left:1px solid var(--border);
+  z-index:310;display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .35s var(--ease);
+}
+#drawer.on{transform:none}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);
+}
+.drawer-head h2{font-family:'Cinzel',serif;font-weight:700;font-size:.95rem}
+.drawer-close{
+  width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;color:var(--muted);font-size:1.15rem;
+  transition:color .2s,background .2s;
+}
+.drawer-close:hover{color:var(--text);background:var(--navy-4)}
+.drawer-items{flex:1;overflow-y:auto;padding:.75rem 1.4rem}
+.drawer-empty{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;height:200px;color:var(--muted);
+  gap:10px;font-size:.88rem;
+}
+.drawer-empty svg{opacity:.35;stroke:var(--muted);fill:none}
+.ci{
+  display:flex;gap:11px;padding:.85rem 0;
+  border-bottom:1px solid var(--border);align-items:center;
+}
+.ci-thumb{
+  width:44px;height:62px;border-radius:6px;overflow:hidden;
+  flex-shrink:0;border:1px solid var(--border);background:var(--navy);
+}
+.ci-thumb img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1;min-width:0}
+.ci-name{
+  font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:3px;
+}
+.ci-meta{font-size:.68rem;color:var(--muted)}
+.ci-qty{
+  display:flex;align-items:center;gap:7px;margin-top:6px;
+}
+.ci-qty button{
+  width:22px;height:22px;border-radius:4px;background:var(--navy-4);
+  color:var(--text);font-size:.85rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.ci-qty button:hover{background:var(--navy-3)}
+.ci-qty span{font-size:.8rem;font-weight:500;min-width:18px;text-align:center}
+.ci-price{font-weight:700;color:var(--gold);font-size:.88rem;white-space:nowrap}
+.ci-rm{
+  color:var(--muted);font-size:.85rem;transition:color .2s;
+  padding:4px;border-radius:4px;
+}
+.ci-rm:hover{color:var(--red)}
+.drawer-foot{padding:1.1rem 1.4rem;border-top:1px solid var(--border)}
+.drawer-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:.9rem;
+}
+.drawer-total-label{font-size:.82rem;color:var(--muted)}
+.drawer-total-amt{font-family:'Cinzel',serif;font-weight:700;font-size:1.25rem;color:var(--gold)}
+.btn-checkout{
+  width:100%;background:var(--gold);color:var(--navy);
+  border-radius:var(--radius-sm);padding:14px;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;
+  transition:background .2s,transform .15s;
+}
+.btn-checkout:hover{background:var(--gold-bright);transform:translateY(-1px)}
+
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:1.75rem;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--navy-3);border:1px solid var(--gold);
+  color:var(--text);padding:10px 22px;
+  border-radius:100px;font-size:.82rem;font-weight:500;
+  z-index:500;display:flex;align-items:center;gap:8px;
+  white-space:nowrap;pointer-events:none;
+  transition:transform .3s var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.toast-check{color:var(--gold);font-size:1rem}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{
+  background:var(--navy-2);border-top:1px solid var(--border);
+  padding:2.5rem 2rem;text-align:center;
+}
+.footer-logo{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:1.15rem;color:var(--gold);display:block;margin-bottom:.75rem;
+}
+.footer-text{font-size:.75rem;color:var(--muted);line-height:1.85}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-card-scene{height:360px;order:-1}
+  .hero-card{width:180px}
+  .features{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-title{font-size:clamp(2rem,8vw,3rem)}
+  .hero-stats{gap:1.5rem}
+  .features{grid-template-columns:1fr}
+  .section{padding:3.5rem 1.25rem}
+  .catalogue-controls{flex-direction:column;align-items:stretch}
+  .search-wrap{max-width:100%}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="nav" role="navigation" aria-label="Navigation principale">
+  <a href="#" class="nav-logo" aria-label="Grand Line Cards — accueil">
+    <div class="nav-logo-icon" aria-hidden="true">☠</div>
+    Grand Line Cards
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#about">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart btn" onclick="toggleDrawer()" aria-label="Ouvrir le panier">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Panier
+      <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="nav-drawer" role="menu" aria-hidden="true">
+  <a href="#catalogue" onclick="toggleMenu()">Catalogue</a>
+  <a href="#about" onclick="toggleMenu()">À propos</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero" aria-label="Carte vedette">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+  <div class="ring" style="width:540px;height:540px;right:-160px;top:50%;margin-top:-270px;animation-duration:70s" aria-hidden="true"></div>
+  <div class="ring" style="width:360px;height:360px;right:-80px;top:50%;margin-top:-180px;animation-duration:44s;animation-direction:reverse" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <!-- copy -->
+    <div>
+      <div class="hero-eyebrow" aria-hidden="true">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-label">Carte du moment</span>
+      </div>
+      <div class="banger-pill" aria-label="Étiquette: Banger">🔥 Banger</div>
+      <h1 class="hero-title">
+        Monkey D. Luffy
+        <span class="accent">Alternative Art</span>
+      </h1>
+      <p class="hero-sub">OP01-003 · Leader · Red/Green · Romance Dawn · Foil Parallèle</p>
+      <p class="hero-desc">
+        La version <strong>Alternate Art Parallèle</strong> du Leader le plus iconique du TCG One Piece.
+        Première édition. Foil holographique full-art. L'une des cartes les plus rares du marché secondaire mondial.
+        <br><br>
+        État&nbsp;: <strong>Near Mint (NM)</strong>. Sleeve premium + toploader + boîte protectrice inclus.
+      </p>
+      <div class="hero-price-row">
+        <div class="hero-price" aria-label="Prix : 3 500 euros">3 500 €</div>
+        <div class="hero-price-meta">Prix fixe<br>Livraison incluse</div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="addBanger()">Ajouter au panier</button>
+        <button class="btn btn-ghost">Contacter le vendeur</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="hstat-n">~710 €</span><span class="hstat-l">Cardmarket</span></div>
+        <div><span class="hstat-n">~800 $</span><span class="hstat-l">TCGplayer</span></div>
+        <div><span class="hstat-n">PSA 9+</span><span class="hstat-l">Qualité estimée</span></div>
+      </div>
+    </div>
+    <!-- card -->
+    <div class="hero-card-scene" aria-hidden="true">
+      <div class="hero-glow"></div>
+      <div class="hero-card" id="hero-card">
+        <img
+          referrerpolicy="no-referrer"
+          src="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP01/OP01-003_p1_EN.webp"
+          alt="Monkey D. Luffy OP01-003 Alternative Art"
+          width="252"
+          onerror="this.outerHTML='<div class=\'skeleton\' style=\'width:100%;aspect-ratio:.716;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#0d0408,#2a0810)\'><span style=\'font-size:5rem\'>⚡</span><span style=\'font-family:Cinzel,serif;font-size:.72rem;color:#C8A84B;font-weight:700\'>MONKEY D. LUFFY</span><span style=\'font-size:.6rem;color:#6E7A8F\'>Alt Art · OP01-003</span></div>'"
+        >
+        <div class="hero-card-shine"></div>
+      </div>
+      <div class="hero-card-tag">✦ Alternate Art · Foil Parallèle ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>OP01 Romance Dawn</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP02 Paramount War</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP03 Pillars of Strength</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP04 Kingdoms of Intrigue</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP05 Awakening of the New Era</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP06 Wings of the Captain</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PRB01 One Piece The Best</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP01 Romance Dawn</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP02 Paramount War</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP03 Pillars of Strength</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP04 Kingdoms of Intrigue</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP05 Awakening of the New Era</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>OP06 Wings of the Captain</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PRB01 One Piece The Best</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ CATALOGUE ═══════════════════ -->
+<main id="catalogue">
+  <div class="section">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Catalogue exclusif</p>
+        <h2 class="section-title">Cartes Alternative Art</h2>
+      </div>
+      <a href="#" class="link-arrow">Voir tout →</a>
+    </div>
+
+    <div class="catalogue-controls reveal reveal-delay-1">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" id="search" placeholder="Chercher une carte…" aria-label="Rechercher une carte" autocomplete="off">
+      </div>
+      <div class="filters" role="group" aria-label="Filtres">
+        <button class="f-btn on" data-f="all">Toutes</button>
+        <button class="f-btn" data-f="L">Leader</button>
+        <button class="f-btn" data-f="SR">Super Rare</button>
+        <button class="f-btn" data-f="R">Rare</button>
+        <button class="f-btn" data-f="OP01">OP-01</button>
+        <button class="f-btn" data-f="OP02">OP-02</button>
+      </div>
+    </div>
+
+    <p id="result-count" aria-live="polite"></p>
+    <div id="grid" role="list" aria-label="Catalogue de cartes">
+      <div id="grid-empty" role="status">
+        <svg width="40" height="40" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>Aucune carte trouvée</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════ FEATURES ═══════════════════ -->
+<section class="band" id="about">
+  <div class="band-inner">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Grand Line Cards</p>
+        <h2 class="section-title">Pourquoi nous choisir ?</h2>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature reveal reveal-delay-1">
+        <div class="feature-icon" aria-hidden="true">🔍</div>
+        <h3 class="feature-title">Authentification garantie</h3>
+        <p class="feature-text">Chaque carte est vérifiée par nos experts TCG avant mise en vente. Remboursement intégral si la carte n'est pas 100 % authentique.</p>
+      </div>
+      <div class="feature reveal reveal-delay-2">
+        <div class="feature-icon" aria-hidden="true">📦</div>
+        <h3 class="feature-title">Expédition ultra-sécurisée</h3>
+        <p class="feature-text">Sleeve premium + toploader rigide + boîte renforcée. Les cartes au-dessus de 500 € partent en recommandé avec assurance valeur déclarée.</p>
+      </div>
+      <div class="feature reveal reveal-delay-3">
+        <div class="feature-icon" aria-hidden="true">📊</div>
+        <h3 class="feature-title">Prix alignés sur le marché</h3>
+        <p class="feature-text">Nos tarifs sont basés sur Cardmarket et TCGplayer. Négociation possible sur les pièces au-dessus de 1 000 €. Alertes prix disponibles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <span class="footer-logo">☠ Grand Line Cards</span>
+  <p class="footer-text">
+    Grand Line Cards n'est pas affilié à Bandai Namco ni à Eiichiro Oda.<br>
+    One Piece Card Game est une marque déposée de Bandai Namco Entertainment.<br>
+    Images © Bandai — utilisées à titre référentiel uniquement.<br><br>
+    © 2025 Grand Line Cards
+  </p>
+</footer>
+
+<!-- ═══════════════════ CART DRAWER ═══════════════════ -->
+<div id="overlay" onclick="toggleDrawer()" aria-hidden="true"></div>
+<aside id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Votre panier</h2>
+    <button class="drawer-close" onclick="toggleDrawer()" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="drawer-items" id="drawer-items">
+    <div class="drawer-empty">
+      <svg width="36" height="36" viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Votre panier est vide</p>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-total">
+      <span class="drawer-total-label">Total estimé</span>
+      <span class="drawer-total-amt" id="drawer-total">0,00 €</span>
+    </div>
+    <button class="btn-checkout">Procéder au paiement</button>
+  </div>
+</aside>
+
+<!-- ═══════════════════ TOAST ═══════════════════ -->
+<div id="toast" role="status" aria-live="polite">
+  <span class="toast-check" aria-hidden="true">✓</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ═══════════════════ JS ═══════════════════ -->
+<script>
+/* ── DATA ── */
+const CDN = 'https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece';
+const CARDS = [
+  {id:1,  name:'Monkey D. Luffy',  set:'OP01',setName:'Romance Dawn',    code:'OP01-003',rarity:'L',  cond:'Near Mint',price:709.99, sold:false,tags:['L','OP01'], img:`${CDN}/OP01/OP01-003_p1_EN.webp`},
+  {id:2,  name:'Portgas D. Ace',   set:'OP02',setName:'Paramount War',   code:'OP02-013',rarity:'SR', cond:'Near Mint',price:189.00, sold:false,tags:['SR','OP02'],img:`${CDN}/OP02/OP02-013_p1_EN.webp`},
+  {id:3,  name:'Roronoa Zoro',     set:'OP01',setName:'Romance Dawn',    code:'OP01-025',rarity:'SR', cond:'Excellent', price:95.00,  sold:false,tags:['SR','OP01'],img:`${CDN}/OP01/OP01-025_p1_EN.webp`},
+  {id:4,  name:'Monkey D. Garp',   set:'OP02',setName:'Paramount War',   code:'OP02-002',rarity:'L',  cond:'Near Mint',price:145.00, sold:false,tags:['L','OP02'], img:`${CDN}/OP02/OP02-002_p1_EN.webp`},
+  {id:5,  name:'Monkey D. Luffy',  set:'OP02',setName:'Paramount War',   code:'OP02-062',rarity:'SR', cond:'Near Mint',price:78.50,  sold:false,tags:['SR','OP02'],img:`${CDN}/OP02/OP02-062_p1_EN.webp`},
+  {id:6,  name:'Kaido',            set:'OP01',setName:'Romance Dawn',    code:'OP01-061',rarity:'L',  cond:'Excellent', price:230.00, sold:false,tags:['L','OP01'], img:`${CDN}/OP01/OP01-061_p1_EN.webp`},
+  {id:7,  name:'Monkey D. Luffy',  set:'OP01',setName:'Romance Dawn',    code:'OP01-024',rarity:'SR', cond:'Near Mint',price:88.00,  sold:false,tags:['SR','OP01'],img:`${CDN}/OP01/OP01-024_p1_EN.webp`},
+  {id:8,  name:'Kuzan',            set:'OP02',setName:'Paramount War',   code:'OP02-121',rarity:'SR', cond:'Excellent', price:62.00,  sold:false,tags:['SR','OP02'],img:`${CDN}/OP02/OP02-121_p1_EN.webp`},
+  {id:9,  name:'Trafalgar D. Law', set:'OP02',setName:'Paramount War',   code:'OP02-093',rarity:'L',  cond:'Near Mint',price:120.00, sold:false,tags:['L','OP02'], img:`${CDN}/OP02/OP02-093_p1_EN.webp`},
+  {id:10, name:'Nami',             set:'OP01',setName:'Romance Dawn',    code:'OP01-016',rarity:'R',  cond:'Near Mint',price:28.00,  sold:false,tags:['R','OP01'], img:`${CDN}/OP01/OP01-016_p1_EN.webp`},
+  {id:11, name:'Edward Newgate',   set:'OP02',setName:'Paramount War',   code:'OP02-004',rarity:'SR', cond:'Near Mint',price:145.00, sold:false,tags:['SR','OP02'],img:`${CDN}/OP02/OP02-004_p1_EN.webp`},
+  {id:12, name:'Boa Hancock',      set:'OP02',setName:'Paramount War',   code:'OP02-084',rarity:'SR', cond:'Excellent', price:55.00,  sold:true, tags:['SR','OP02'],img:`${CDN}/OP02/OP02-084_p1_EN.webp`},
+];
+
+const BANGER = {
+  id:99, name:'Monkey D. Luffy Alt Art', set:'OP01', setName:'Romance Dawn',
+  code:'OP01-003', rarity:'L', cond:'Near Mint', price:3500,
+  img:`${CDN}/OP01/OP01-003_p1_EN.webp`
+};
+
+/* ── STATE ── */
+let cart = [];
+let activeFilter = 'all';
+let searchQuery = '';
+
+/* ── HELPERS ── */
+const fmt = p => p.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €';
+const $  = id => document.getElementById(id);
+
+function imgFallback(code) {
+  return `this.outerHTML='<div style="background:#080f1a;aspect-ratio:.716;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:1rem"><span style=\\'font-size:3rem\\'>⚡</span><span style=\\'font-size:.65rem;color:#6E7A8F;font-family:Cinzel,serif\\'>${code}</span></div>'`;
+}
+
+/* ── RENDER CARDS ── */
+function renderCards() {
+  const query = searchQuery.toLowerCase().trim();
+  const list = CARDS.filter(c => {
+    const matchFilter = activeFilter === 'all' || c.tags.includes(activeFilter);
+    const matchSearch = !query || c.name.toLowerCase().includes(query) || c.code.toLowerCase().includes(query) || c.setName.toLowerCase().includes(query);
+    return matchFilter && matchSearch;
+  });
+
+  const empty = $('grid-empty');
+  const grid = $('grid');
+  const count = $('result-count');
+
+  empty.style.display = list.length === 0 ? 'block' : 'none';
+  count.textContent = `${list.length} carte${list.length !== 1 ? 's' : ''} trouvée${list.length !== 1 ? 's' : ''}`;
+
+  // Remove existing cards (keep empty state el)
+  [...grid.querySelectorAll('.card')].forEach(el => el.remove());
+
+  list.forEach((c, i) => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.setAttribute('role', 'listitem');
+    el.style.animationDelay = `${i * 0.04}s`;
+    el.innerHTML = `
+      <div class="card-thumb">
+        <img
+          referrerpolicy="no-referrer"
+          src="${c.img}"
+          alt="${c.name} ${c.code}"
+          loading="lazy"
+          width="185"
+          onerror="${imgFallback(c.code)}"
+        >
+        <span class="badge-alt">ALT ART</span>
+        <span class="badge-rarity r-${c.rarity}">${c.rarity}</span>
+        ${c.sold ? '<div class="badge-sold">VENDU</div>' : ''}
+      </div>
+      <div class="card-body">
+        <p class="card-set">${c.setName} · ${c.code}</p>
+        <p class="card-name">${c.name}</p>
+        <p class="card-condition">État : ${c.cond}</p>
+        <div class="card-foot">
+          <span class="card-price">${fmt(c.price)}</span>
+          <button class="btn-add" onclick="addCard(${c.id})" aria-label="Ajouter ${c.name} au panier" ${c.sold ? 'disabled' : ''}>${c.sold ? '—' : '+'}</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+
+/* ── FILTERS ── */
+document.querySelectorAll('.f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    activeFilter = btn.dataset.f;
+    renderCards();
+  });
+});
+
+/* ── SEARCH ── */
+let searchTimer;
+$('search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value;
+    renderCards();
+  }, 180);
+});
+
+/* ── CART ── */
+function addCard(id) {
+  const card = CARDS.find(c => c.id === id);
+  if (card && !card.sold) _addToCart(card);
+}
+function addBanger() { _addToCart(BANGER); }
+
+function _addToCart(card) {
+  const existing = cart.find(c => c.id === card.id);
+  if (existing) existing.qty++;
+  else cart.push({...card, qty: 1});
+  updateCart();
+  showToast(`${card.name} ajoutée !`);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+
+  // badge
+  const badge = $('cart-badge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  // total
+  $('drawer-total').textContent = fmt(total);
+
+  // items
+  const container = $('drawer-items');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="drawer-empty"><svg width="36" height="36" viewBox="0 0 24 24" stroke-width="1.5" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>Votre panier est vide</p></div>`;
+    return;
+  }
+  container.innerHTML = cart.map(c => `
+    <div class="ci">
+      <div class="ci-thumb">
+        <img referrerpolicy="no-referrer" src="${c.img}" alt="${c.name}" onerror="this.style.display='none'">
+      </div>
+      <div class="ci-info">
+        <p class="ci-name">${c.name}</p>
+        <p class="ci-meta">${c.code}</p>
+        <div class="ci-qty">
+          <button onclick="changeQty(${c.id},-1)" aria-label="Diminuer">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty(${c.id},1)" aria-label="Augmenter">+</button>
+        </div>
+      </div>
+      <span class="ci-price">${fmt(c.price * c.qty)}</span>
+      <button class="ci-rm" onclick="removeItem(${c.id})" aria-label="Retirer">✕</button>
+    </div>
+  `).join('');
+}
+
+/* ── DRAWER ── */
+function toggleDrawer() {
+  const drawer = $('drawer');
+  const overlay = $('overlay');
+  const open = drawer.classList.toggle('on');
+  overlay.classList.toggle('on');
+  drawer.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  const ham = $('hamburger');
+  const nav = $('nav-drawer');
+  const open = ham.classList.toggle('open');
+  nav.classList.toggle('open');
+  ham.setAttribute('aria-expanded', open);
+  nav.setAttribute('aria-hidden', !open);
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  $('nav').classList.toggle('scrolled', window.scrollY > 40);
+}, {passive: true});
+
+/* ── SCROLL REVEAL ── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg) {
+  $('toast-msg').textContent = msg;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2800);
+}
+
+/* ── PARTICLES ── */
+(function() {
+  const container = $('particles');
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement('div');
+    p.className = 'pt';
+    const s = Math.random() * 3 + 1;
+    p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*16+10}s;animation-delay:${Math.random()*12}s`;
+    container.appendChild(p);
+  }
+})();
+
+/* ── INIT ── */
+renderCards();
+</script>
+</body>
+</html>
